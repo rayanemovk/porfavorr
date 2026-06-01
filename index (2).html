@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Convite 💌</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&family=Quicksand:wght@400;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#ffd6ea,#ffeaf5);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Quicksand', sans-serif;
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+}
+
+.envelope{
+    width:320px;
+    height:210px;
+    background:#ff7abf;
+    border-radius:15px;
+    position:relative;
+    box-shadow:0 10px 25px rgba(255,0,120,0.25);
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.envelope:hover{
+    transform:scale(1.03);
+}
+
+.envelope::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:0;
+    height:0;
+    border-left:160px solid transparent;
+    border-right:160px solid transparent;
+    border-top:110px solid #ff4da6;
+    border-radius:15px;
+}
+
+.selo{
+    position:absolute;
+    top:75px;
+    left:50%;
+    transform:translateX(-50%);
+    width:70px;
+    height:70px;
+    background:white;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:35px;
+    z-index:3;
+    box-shadow:0 0 12px rgba(255,255,255,0.8);
+    animation:pulsar 1.5s infinite;
+}
+
+@keyframes pulsar{
+    0%{ transform:translateX(-50%) scale(1); }
+    50%{ transform:translateX(-50%) scale(1.12); }
+    100%{ transform:translateX(-50%) scale(1); }
+}
+
+.texto-inicial{
+    margin-top:25px;
+    color:#d1006b;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.papel{
+    width:300px;
+    min-height:220px;
+    background:white;
+    border-radius:15px;
+    padding:35px 25px;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, 80%);
+    opacity:0;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(255,0,120,0.25);
+    transition:1s;
+    z-index:5;
+}
+
+.papel.abrir{
+    opacity:1;
+    transform:translate(-50%, -50%);
+}
+
+.papel h1{
+    font-family:'Poppins', sans-serif;
+    color:#ff1493;
+    font-size:28px;
+    margin-bottom:20px;
+}
+
+.papel p{
+    color:#d1006b;
+    font-size:22px;
+    font-weight:bold;
+    line-height:1.6;
+}
+
+.coracao{
+    position:absolute;
+    bottom:-30px;
+    font-size:25px;
+    animation:subir 4s linear forwards;
+    pointer-events:none;
+}
+
+@keyframes subir{
+    0%{
+        transform:translateY(0) scale(1);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-110vh) scale(1.8);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="envelope" onclick="abrirConvite()">
+        <div class="selo">💌</div>
+    </div>
+
+    <div class="texto-inicial">
+        Clique no selo 💖
+    </div>
+</div>
+
+<div class="papel" id="papel">
+    <h1>Um pedido...</h1>
+    <p>
+        Vamos conversar, por favor,<br>
+        eu te amo.
+    </p>
+</div>
+
+<script>
+function abrirConvite(){
+    let papel = document.getElementById("papel");
+    papel.classList.add("abrir");
+
+    for(let i = 0; i < 45; i++){
+        criarCoracao();
+    }
+}
+
+function criarCoracao(){
+    let coracao = document.createElement("div");
+    coracao.classList.add("coracao");
+    coracao.innerHTML = "💖";
+
+    coracao.style.left = Math.random() * 100 + "vw";
+    coracao.style.animationDuration = (Math.random() * 2 + 3) + "s";
+    coracao.style.fontSize = (Math.random() * 20 + 20) + "px";
+
+    document.body.appendChild(coracao);
+
+    setTimeout(() => {
+        coracao.remove();
+    }, 5000);
+}
+</script>
+
+</body>
+</html>
